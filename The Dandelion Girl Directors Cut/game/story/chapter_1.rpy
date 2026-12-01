@@ -1045,6 +1045,8 @@ label chapter_1:
 
     pause 4.0
 
+    $ unlock_achievement("DAY_1_COMPLETE")   
+
     stop music
 
     scene new_black with Dissolve(4.0)

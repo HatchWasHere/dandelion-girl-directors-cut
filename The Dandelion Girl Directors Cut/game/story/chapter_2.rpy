@@ -105,7 +105,7 @@ label chapter_2:
     scene sky
     with down_fade
 
-    mark "\"Look at that cloud. It looks like... a bird, I'd say. See?\""
+    mark "\"Look at that cloud. It looks like... a dog, I'd say. See?\""
 
     narrator "I gestured to one of the longer clouds spread across the sky, and Julie managed to focus on it."
 
@@ -113,7 +113,11 @@ label chapter_2:
 
     julie "\"... ... ...\""
 
-    mark "\"That part is the outline of a wing, and that part--\""
+    narrator "I tried to point out a few more shapes, but Julie just continued quietly glaring at the sky."
+    
+    pause 1.0
+    
+    mark "\"Hmmmm.{w} What about that one? Doesn't it look like a bird? That part is the outline of a wing, and that part--\""
 
     pause 0.5
 
@@ -128,9 +132,7 @@ label chapter_2:
 
     narrator "Now she was staring up at the various clusters of clouds in the sky with a look of relief."
 
-    narrator "Julie had a great big smile on her face."
-
-    narrator "All she'd needed was a guiding hand, and someone to tell her to be patient."
+    narrator "All she'd needed was to be patient and keep trying."
 
     mark "\"Good job. Understand now?\""
 
@@ -350,7 +352,7 @@ label chapter_2:
     
     narrator "After a bit of prodding, Julie told me more about herself."
 
-    narrator "She was eighteen years old, and her father was a retired government physicist."
+    narrator "She was twenty-one years old, and her father was a retired government physicist."
 
     narrator "With the way Julie described it, I believed that part probably wasn't make-believe."
 
@@ -871,6 +873,8 @@ label chapter_2:
     pause 4.0
 
     scene new_black with Dissolve(4.0)
+
+    $ unlock_achievement("DAY_2_COMPLETE")   
 
     pause 3.0
     

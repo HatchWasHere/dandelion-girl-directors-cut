@@ -438,7 +438,7 @@ label chapter_3:
 
     narrator "But then."
 
-    narrator "One day... years later, I saw a familiar face, standing perfectly still among the growing, late Summer weeds."
+    narrator "One day... months later, I saw a familiar face, standing perfectly still among the growing, late Summer weeds."
 
     scene new_black with Dissolve(1.5)
 
@@ -597,7 +597,7 @@ label chapter_3:
     stop music fadeout 3.0
     pause 2.0
 
-    narrator "I sat on a flat stone with Julie danvers, resting my hand on the top of her head while she cried her heart out after waiting for so long."
+    narrator "I sat with Julie danvers, resting my hand on the top of her head while she cried her heart out after waiting for so long."
 
     scene dandelion_field_2 with down_fade
 
@@ -647,7 +647,11 @@ label chapter_3:
 
     julie "\"... This is our last meeting, Mr. Mark.{w} Before I go... I'll show you what's inside the box.\""
 
-    narrator "I felt a chill run up my spine."
+    play sound heartbeat
+
+    pause 0.6
+
+    narrator "I felt a chill creeping up my spine."
 
     julie "\"... ... ...\""
 
@@ -694,11 +698,18 @@ label chapter_3:
 
     narrator "Then... she began to walk."
 
-    narrator "Across the flat stones, to the edge of the cliff where we'd stared down at Cove City together..."
+    narrator "Across the flower-dotted field, to the edge of the cliff where we'd stared down at Cove City together..."
 
     narrator "Julie smiled,tapping the strange bracelet on her wrist with a somber look."
 
     narrator "And then..."
+
+    scene dandelion_field with Dissolve(1.0)
+
+    pause 2.0
+
+    play sound warp
+    scene new_black
 
     pause 3.0
     
@@ -709,7 +720,7 @@ label chapter_3:
 
     narrator "I thought she'd jumped."
 
-    scene new_black
+    scene new_black with custom_hpunch
 
     narrator "I jumped to my feet, and ran after her."
 
@@ -717,13 +728,20 @@ label chapter_3:
 
     narrator "Julie Danvers had been standing there, taking in the view of Cove City far below."
 
+    play sound heartbeat
+
+
     narrator "She'd glanced back at me... said something I couldn't make out in a small voice... and then she--"
+
+    play sound heartbeat    
 
     narrator "She what?"
 
     pause 2.0
 
     mark "\"Julie!? ... Ju... lie... ?\""
+
+    scene dandelion_field with Dissolve(0.2)
 
     narrator "As soon as I reached the cliff side, I collapsed onto my knees."
 
@@ -811,12 +829,14 @@ label chapter_3:
     
     pause 2.0
 
-    play sound piano_stinger
+    play sound shy_love_stinger
     scene outro_black with Dissolve(0.5)
     
     pause 4.0
 
     scene new_black with Dissolve(4.0)
+
+    $ unlock_achievement("JULIE_FAREWELL")
 
     pause 5.0
     
@@ -901,7 +921,7 @@ label chapter_3:
 
     narrator "'... I'll show you what's inside the box.'"
 
-    narrator "I remembered a silly girl saying something like that, years ago."
+    narrator "I remembered a silly girl saying something like that, months ago."
 
     narrator "Even now, that memory felt bittersweet."
 
@@ -1088,7 +1108,7 @@ label chapter_3:
 
     pause 2.0
 
-    narrator "An overwhelming sense of deja vu washed over me."
+    narrator "A crushing feeling of familiarity washed over me..."
 
     narrator "I knew that face."
 
@@ -1107,6 +1127,8 @@ label chapter_3:
     scene new_black with Dissolve(2.5)
 
     pause 1.5
+    
+    play sound heartbeat
 
     narrator "That name read:"    
 
@@ -1125,7 +1147,7 @@ label chapter_3:
     pause 3.0
 
     
-    play sound piano_stinger
+    play sound shy_love_stinger
     scene outro_black with Dissolve(0.4)
 
     pause 4.0
@@ -1221,7 +1243,7 @@ label chapter_3:
 
     narrator "The Julie who traveled from the future, and the Julie playing a game of pretend."
 
-    narrator "All those years ago, Julie had showed me what was inside the box."
+    narrator "Back then, Julie had showed me what was inside the box."
 
     narrator "She'd kept her promise."
 
@@ -1239,6 +1261,8 @@ label chapter_3:
     pause 3.0
 
     scene new_black with Dissolve(4.0)
+
+    $ unlock_achievement("ANNE_SECRET")
 
     
     stop music fadeout 4.0
@@ -1559,6 +1583,8 @@ label chapter_3:
     scene new_black with Dissolve(3.0)
 
     pause 3.0
+    
+    $ unlock_achievement("GAME_COMPLETE")
 
 
     $ persistent.gallery_unlocked = True

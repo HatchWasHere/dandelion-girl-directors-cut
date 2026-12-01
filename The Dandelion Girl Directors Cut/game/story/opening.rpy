@@ -138,6 +138,7 @@ label opening:
      ## == Transition Effect == ##
 
     
+    $ unlock_achievement("OPENING_COMPLETE")    
 
     jump chapter_1
 

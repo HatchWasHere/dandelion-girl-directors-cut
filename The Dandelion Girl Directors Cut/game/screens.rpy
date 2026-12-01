@@ -1,5 +1,5 @@
 default persistent.game_completed = False
-default persistent.gallery_unlocked = False
+
 
 ################################################################################
 ## Initialization
@@ -30,6 +30,7 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
+    activate_sound audio.click
 
 style button_text is gui_text:
     properties gui.text_properties("button")
@@ -83,49 +84,49 @@ define record_player_tracks = {
     "autumn_and_sadness": {
         "title": "Autumn and Sadness",
         "composer": "Kamaboko Sachiko",
-        "file": "bgm/autumn_and_sadness.mp3",
+        "file": "audio/bgm/autumn_and_sadness.mp3",
         "description": "Don't you remember me?"
     },
 
     "dandelion": {
         "title": "Dandelion",
         "composer": "YULI",
-        "file": "bgm/dandelion.mp3",
+        "file": "audio/bgm/dandelion.mp3",
         "description": "He was reunited with his Dandelion Girl."
     },
 
     "dianthus": {
         "title": "Dianthus",
         "composer": "Yuuki Wataru",
-        "file": "bgm/dianthus.mp3",
+        "file": "audio/bgm/dianthus.mp3",
         "description": "Those were happy days."
     },
 
     "fragrant_olive": {
         "title": "Fragrant Olive",
         "composer": "Yuuki Wataru",
-        "file": "bgm/fragrant_olive.mp3",
+        "file": "audio/bgm/fragrant_olive.mp3",
         "description": "She thought these brillaint Summer days would last forever."
     },
 
     "gloomy": {
         "title": "Gloomy",
         "composer": "SHIMTONE",
-        "file": "bgm/gloomy.mp3",
+        "file": "audio/bgm/gloomy.mp3",
         "description": "Is the cat inside the box alive... or dead?"
     },
 
     "longing_still_goes_on": {
         "title": "Longing Still Goes On",
         "composer": "Kamaboko Sachiko",
-        "file": "bgm/longing_still_goes_on.mp3",
+        "file": "audio/bgm/longing_still_goes_on.mp3",
         "description": "A melancholy settles on everything."
     },
 
     "looking_on_the_fall": {
         "title": "Looking on the Fall",
         "composer": "Kamaboko Sachiko",
-        "file": "bgm/looking_on_the_fall.mp3",
+        "file": "audio/bgm/looking_on_the_fall.mp3",
         "description": "A stinging sensation of deja vu."
     },
 
@@ -133,21 +134,21 @@ define record_player_tracks = {
     "seasons": {
         "title": "Seasons",
         "composer": "NORU",
-        "file": "bgm/seasons.mp3",
+        "file": "audio/bgm/seasons.mp3",
         "description": "And just like that... the seasons changed."
     },
 
     "sunshine_doll": {
         "title": "Sunshine Doll",
         "composer": "Marron Fields",
-        "file": "bgm/sunshine_doll.mp3",
+        "file": "audio/bgm/sunshine_doll.mp3",
         "description": "A girl with an overactive imagination."
     },
 
     "sweet_potato": {
         "title": "Sweet Potato",
         "composer": "Edamame88",
-        "file": "bgm/sweet_potato.mp3",
+        "file": "audio/bgm/sweet_potato.mp3",
         "description": "Can you see the shapes in the clouds?"
     },
 
@@ -462,7 +463,10 @@ screen navigation():
                 imagebutton:
                     idle "images/title/new_game_button_idle.png"
                     hover "images/title/new_game_button_hover.png"
-                    action Show("new_game_fade")
+                    action [
+        Play("audio", audio.click),
+        Show("new_game_fade")
+    ]
 
             else:
 
@@ -472,19 +476,30 @@ screen navigation():
             imagebutton:
                 idle "images/title/continue_game_button_idle.png"
                 hover "images/title/continue_game_button_hover.png"
-                action ShowMenu("custom_load")
+                action [
+        Play("audio", audio.click),
+        ShowMenu("custom_load")
+    ]
+                
 
             imagebutton:
                 idle "images/title/settings_button_idle.png"
                 hover "images/title/settings_button_hover.png"
-                action ShowMenu("preferences")
+                action [
+        Play("audio", audio.click),
+        ShowMenu("preferences")
+    ]
+
 
             if persistent.game_completed:
 
                 imagebutton:
                     idle "images/title/memorandum_button_idle.png"
                     hover "images/title/memorandum_button_hover.png"
-                    action ShowMenu("memorandum")
+                    action [
+        Play("audio", audio.click),
+        ShowMenu("memorandum")
+    ]
 
             if _in_replay:
 
@@ -499,7 +514,10 @@ screen navigation():
                 imagebutton:
                     idle "images/title/quit_button_idle.png"
                     hover "images/title/quit_button_hover.png"
-                    action Quit(confirm=not main_menu)
+                    action [
+        Play("audio", audio.click),
+        Quit(confirm=not main_menu)]
+                    
 
 
 style navigation_button is gui_button
@@ -508,10 +526,10 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+    
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
-
 
 ## Main Menu screen ############################################################
 ##
@@ -531,6 +549,16 @@ screen main_menu():
 
     # Display the menu buttons.
     use navigation
+
+    fixed:
+        xpos 50
+        ypos 50
+
+        imagebutton:
+            idle "sys/ad_button_a.png"
+            hover "sys/ad_button_b.png"
+
+            action OpenURL("https://store.steampowered.com/app/4505260/Sylvies_Bar_Help_Wanted/")
 
 
 style main_menu_frame is empty
@@ -598,7 +626,10 @@ screen hamburger_menu():
             xpos 1100
             ypos 50
 
-            action Return()
+            action [
+                Play("audio", audio.click),
+                Return()
+            ]
 
 
         fixed:
@@ -610,7 +641,7 @@ screen hamburger_menu():
             imagebutton:
                 idle "images/burger_menu/save_button_idle.png"
                 hover "images/burger_menu/save_button_hover.png"
-                action [Hide("hamburger_menu"),ShowMenu("custom_save")]
+                action [Play("audio", audio.click),Hide("hamburger_menu"),ShowMenu("custom_save")]
 
         fixed:
             xpos 20
@@ -621,7 +652,7 @@ screen hamburger_menu():
             imagebutton:
                 idle "images/burger_menu/load_button_idle.png"
                 hover "images/burger_menu/load_button_hover.png"
-                action [Hide("hamburger_menu"),ShowMenu("custom_load")]
+                action [Play("audio", audio.click),Hide("hamburger_menu"),ShowMenu("custom_load")]
 
 
         fixed:
@@ -633,7 +664,7 @@ screen hamburger_menu():
             imagebutton:
                 idle "images/burger_menu/settings_button_idle.png"
                 hover "images/burger_menu/settings_button_hover.png"
-                action ShowMenu("preferences", return_to="hamburger")
+                action [Play("audio", audio.click),ShowMenu("preferences", return_to="hamburger")]
 
 
         fixed:
@@ -645,7 +676,7 @@ screen hamburger_menu():
             imagebutton:
                 idle "images/burger_menu/title_button_idle.png"
                 hover "images/burger_menu/title_button_hover.png"
-                action MainMenu()
+                action [Play("audio", audio.click),MainMenu()]
 
 
         fixed:
@@ -722,7 +753,10 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     textbutton _("Return"):
         style "return_button"
 
-        action Return()
+        action [
+            Play("audio", audio.click),
+            Return()
+        ]
 
     label title
 
@@ -845,11 +879,14 @@ screen custom_load():
         xpos 1100
         ypos 50
 
-        action If(
-            main_menu,
-            ShowMenu("main_menu"),
-            ShowMenu("hamburger_menu")
-    )
+        action [
+            Play("audio", audio.click),
+            If(
+                main_menu,
+                ShowMenu("main_menu"),
+                ShowMenu("hamburger_menu")
+            )
+    ]
     # --------------------------------------------------
     # TITLE
     # --------------------------------------------------
@@ -874,7 +911,7 @@ screen custom_load():
         imagebutton:
             idle "images/save_slot_button_idle.png"
             hover "images/save_slot_button_hover.png"
-            action FileLoad(1)
+            action [ Play("audio", audio.click),FileLoad(1)]
 
         text "SAVE 01":
             xpos 40
@@ -906,7 +943,7 @@ screen custom_load():
         imagebutton:
             idle "images/save_slot_button_idle.png"
             hover "images/save_slot_button_hover.png"
-            action FileLoad(2)
+            action [ Play("audio", audio.click),FileLoad(2)]
 
         text "SAVE 02":
             xpos 40
@@ -938,7 +975,7 @@ screen custom_load():
         imagebutton:
             idle "images/save_slot_button_idle.png"
             hover "images/save_slot_button_hover.png"
-            action FileLoad(3)
+            action [ Play("audio", audio.click),FileLoad(3)]
 
         text "SAVE 03":
             xpos 40
@@ -981,7 +1018,10 @@ screen custom_save():
         xpos 1100
         ypos 50
 
-        action ShowMenu("hamburger_menu")
+        action [
+            Play("audio", audio.click),
+            ShowMenu("hamburger_menu")
+        ]
 
     # --------------------------------------------------
     # TITLE
@@ -1007,7 +1047,7 @@ screen custom_save():
         imagebutton:
             idle "images/save_slot_button_idle.png"
             hover "images/save_slot_button_hover.png"
-            action FileAction(1)
+            action [FileAction(1),Play("audio", audio.click)]
 
         text "SAVE 01":
             xpos 40
@@ -1039,7 +1079,7 @@ screen custom_save():
         imagebutton:
             idle "images/save_slot_button_idle.png"
             hover "images/save_slot_button_hover.png"
-            action FileAction(2)
+            action [FileAction(2),Play("audio", audio.click)]
 
         text "SAVE 02":
             xpos 40
@@ -1071,7 +1111,7 @@ screen custom_save():
         imagebutton:
             idle "images/save_slot_button_idle.png"
             hover "images/save_slot_button_hover.png"
-            action FileAction(3)
+            action [FileAction(3),Play("audio", audio.click)]
 
         text "SAVE 03":
             xpos 40
@@ -1139,14 +1179,21 @@ screen image_gallery():
     imagebutton:
         idle "gui/settings/back_from_settings_idle.png"
         hover "gui/settings/back_from_settings_hover.png"
+
         xpos 1100
         ypos 30
-        action ShowMenu("memorandum")
+
+        action [
+            Play("audio", audio.click),
+            ShowMenu("memorandum")
+        ]
 
 
 screen record_player():
 
     tag menu
+
+    on "show" action Stop("music", fadeout=1.5)
 
     # Background
     add "memorandum/record_player/record_player_bg.png"
@@ -1287,11 +1334,21 @@ screen record_player():
             xpos 0
             ypos 0
 
-            action ShowMenu("memorandum") 
+            action [
+                Play("audio", audio.click),
+                ShowMenu("memorandum")
+            ]
+             
     
     # SONG SELECTION BUTTONS
     
 
+screen extras():
+    
+    tag menu
+
+    # Background
+    add "memorandum/memorandum_bg.png"
 
 screen memorandum():
 
@@ -1303,31 +1360,85 @@ screen memorandum():
     # Main buttons
     hbox:
         xpos 62
-        ypos 30
+        ypos 22
         spacing 18
 
         # Photo Album
-        imagebutton:
-            idle "memorandum/photo_album_button_idle.png"
-            hover "memorandum/photo_album_button_hover.png"
-            action ShowMenu("image_gallery")
 
-        # Record Player
-        imagebutton:
-            idle "memorandum/record_player_button_idle.png"
-            hover "memorandum/record_player_button_hover.png"
-            action ShowMenu("record_player")
+        textbutton "PHOTO ALBUM":
+            style "memorandum_category_button"
+            text_style "memorandum_category_button_text"
+            action [
+        Play("audio", audio.click),
+        ShowMenu("image_gallery")
+    ]
+
+        textbutton "RECORD PLAYER":
+            style "memorandum_category_button"
+            text_style "memorandum_category_button_text"
+            action [Play("audio",audio.click),ShowMenu("record_player")]
+
+        textbutton "ARCHIVE":
+            style "memorandum_category_button"
+            text_style "memorandum_category_button_text"
+            action ShowMenu("development_archive")
+
+
+
 
     # Back button
     imagebutton:
-        idle "memorandum/memorandum_back_button_idle.png"
-        hover "memorandum/memorandum_back_button_hover.png"
+        idle "gui/settings/back_from_settings_idle.png"
+        hover "gui/settings/back_from_settings_hover.png"
 
-        xpos 75
-        ypos 575
+        xpos 1100
+        ypos 30
 
-        action ShowMenu("main_menu")
+        action [
+            Play("audio", audio.click),
+            ShowMenu("main_menu")
+        ]
 
+
+
+## Memorandum Category Button Style ##
+
+style memorandum_category_button is button:
+
+    xsize 205
+    ysize 55
+
+    xalign 0.5
+    yalign 0.5
+
+    margin (0, 0, 0, 0)
+    padding (10, 0, 10, 0)
+
+    idle_background Frame(
+        "extras/extras_menu_button_idle.png",
+        15, 15
+    )
+
+    hover_background Frame(
+        "extras/extras_menu_button_hover.png",
+        15, 15
+    )
+
+style memorandum_category_button_text is button_text:
+
+    font "fonts/ShipporiMincho-Bold.ttf"
+
+    size 14
+
+    idle_color "#51483C"
+    hover_color "#30281F"
+
+    xalign 0.5
+    yalign 0.5
+
+    yoffset -3
+
+    outlines []
 
 
 screen gallery_viewer(cg):
@@ -1343,7 +1454,7 @@ screen gallery_viewer(cg):
     # Display current CG with a quick fade
     if variation_index < total_variations:
 
-        add "cg/" + variations[variation_index]:
+        add "images/cg/" + variations[variation_index]:
             at gallery_fade
 
     # Left-click to advance or close
@@ -1549,12 +1660,14 @@ screen preferences(return_to="main_menu"):
             ypos 40
             xanchor 1.0
 
-            action If(
-    return_to == "hamburger",
-    ShowMenu("hamburger_menu"),
-    ShowMenu("main_menu")
-)
-
+            action [
+                Play("audio", audio.click),
+                If(
+                    return_to == "hamburger",
+                    ShowMenu("hamburger_menu"),
+                    ShowMenu("main_menu")
+        )
+    ]
     # --------------------------------------------------
     # LEFT COLUMN
     # --------------------------------------------------
@@ -2079,14 +2192,14 @@ screen confirm(message, yes_action, no_action):
                 textbutton _("Yes"):
                     action yes_action
                     text_font "fonts/ShipporiMincho-Regular.ttf"
-                    text_size 22
+                    text_size 18
                     text_color "#F3EFE5"
                     text_hover_color "#D6B878"
 
                 textbutton _("No"):
                     action no_action
                     text_font "fonts/ShipporiMincho-Regular.ttf"
-                    text_size 22
+                    text_size 18
                     text_color "#F3EFE5"
                     text_hover_color "#D6B878"
 
@@ -2109,6 +2222,9 @@ style confirm_frame:
 style confirm_prompt_text:
     textalign 0.5
     layout "subtitle"
+
+style confirm_button_text:
+    size 12
 
 style confirm_button:
     properties gui.button_properties("confirm_button")

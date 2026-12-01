@@ -28,25 +28,28 @@ image opening_card = "cg/deer_rabbit_you_screen.png"
 
 ## == Backgrounds == ##
 
-image sky = "bg/sky.png"
-image sunset_sky = "bg/sunset_sky.png"
-image moon_night_sky = "bg/moon_night.jpeg"
-image new_black = "bg/new_black.png"
+#image sky = "bg/sky.png"
+#image sunset_sky = "bg/sunset_sky.png"
+#image moon_night_sky = "bg/moon_night.jpeg"
+#image new_black = "bg/new_black.png"
 
-image office = "bg/office.png"
-image home = "bg/home.png"
-image cabin = "bg/cabin.png"
-image dandelion_field = "bg/dandelion_field.png"
-image dandelion_field_2 = "bg/dandelion_field_2.png"
+image sky = "images/bg/sky.png"
+image sunset_sky = "images/bg/sunset_sky.png"
+image moon_night_sky = "images/bg/moon_night.jpeg"
+image new_black = "images/bg/new_black.png"
 
-image bg home = "bg/bg05.jpg"
-image bg rain = "bg/bg10.png"
-image bg attic = "bg/attic.png"
 
-image bg bus_stop_a = "bg/rain_1.png"
-image bg bus_stop_b = "bg/rain_2.png"
-image bg bus_stop_c = "bg/rain_3.png"
-image bg bus_stop_d = "bg/rain_4.png"
+image office = "images/bg/office.png"
+image home = "images/bg/home.png"
+image cabin = "images/bg/cabin.png"
+image dandelion_field = "images/bg/dandelion_field.png"
+image dandelion_field_2 = "images/bg/dandelion_field_2.png"
+image bg attic = "images/bg/attic.png"
+
+image bg bus_stop_a = "images/bg/rain_1.png"
+image bg bus_stop_b = "images/bg/rain_2.png"
+image bg bus_stop_c = "images/bg/rain_3.png"
+image bg bus_stop_d = "images/bg/rain_4.png"
 
 ## ==== FLASHBACKS ==== ##
 
@@ -104,21 +107,19 @@ image julie blue_8 = "char/julie/sprite_blue_talk_2-8.png"
 image julie blue_9 = "char/julie/sprite_blue_talk_2-9.png"
 image julie blue_10 = "char/julie/sprite_blue_talk_2-10.png"
 
-
 ## == CGs == ##
 
-
-image cg julie_explains = "cg/julie_explains.png"
-image cg julie_intro_1 = "cg/julie_intro_cg_1.png"
-image cg julie_intro_2 = "cg/julie_intro_cg_2.png"
-image cg julie_walking_away = "cg/julie_step_cg.png"
-image cg depressed_julie_in_field = "cg/julie_stands_in_field_solemn.png"
-image julie_points = "cg/julie_points.png"
-image cg julie_dancing = "cg/julie_flower_dance.png"
-image cg julie_ponders = "cg/julie_ponders.png"
-image cg julie_ponders_2 = "cg/julie_ponders_2.png"
-image cg julie_sobs = "cg/julie_sobs.png"
-image cg anne_hugs = "cg/mark_anne_hug.png"
-image cg wedding = "cg/julieanne_wedding.png"
-image cg office_anne = "cg/office_anne.png"
+image cg julie_explains = "images/cg/julie_explains.png"
+image cg julie_intro_1 = "images/cg/julie_intro_cg_1.png"
+image cg julie_intro_2 = "images/cg/julie_intro_cg_2.png"
+image cg julie_walking_away = "images/cg/julie_step_cg.png"
+image cg depressed_julie_in_field = "images/cg/julie_stands_in_field_solemn.png"
+image julie_points = "images/cg/julie_points.png"
+image cg julie_dancing = "images/cg/julie_flower_dance.png"
+image cg julie_ponders = "images/cg/julie_ponders.png"
+image cg julie_ponders_2 = "images/cg/julie_ponders_2.png"
+image cg julie_sobs = "images/cg/julie_sobs.png"
+image cg anne_hugs = "images/cg/mark_anne_hug.png"
+image cg wedding = "images/cg/julieanne_wedding.png"
+image cg office_anne = "images/cg/office_anne.png"
 
